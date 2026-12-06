@@ -176,6 +176,10 @@ class ViewTest extends NafTestCase
         $input   = '<script>alert("x")</script>\'&' . "\xff";
         $escaped = '&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;&#039;&amp;' . "\u{fffd}";
         self::assertSame($escaped, \Naf\View\s($input));
+        self::assertSame('0', \Naf\View\s(0));
+        self::assertSame('2.5', \Naf\View\s(2.5));
+        self::assertSame('1', \Naf\View\s(true));
+        self::assertSame('', \Naf\View\s(false));
         self::assertSame('', \Naf\View\s(null));
         self::assertSame(['value' => $escaped, 'empty' => ''], \Naf\View\s(['value' => $input, 'empty' => null]));
         self::assertSame($escaped . '|' . $input, view('test_escaping', ['value' => $input]));

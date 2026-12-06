@@ -54,6 +54,9 @@ rather than assuming another engine's `$content` variable or component syntax.
 Do not weaken template-path validation. Guard-dependent rendering needs a booted HTTP
 application or the appropriate guards in a CLI test harness.
 
+Pass scalar values directly to `s()`, including IDs in strict templates. Preserve the existing
+guard behavior for strings, null and flat arrays.
+
 ## Verify
 
 Run `composer test` and `composer validate --strict`. Use [tests](tests/) and fixture templates
